@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Dynamic Kanban Board</h1>
+            <p class="subtitle">Organize your tasks efficiently</p>
+        </header>
+
+        <!-- Task Creation Form -->
+        <div class="task-form-container">
+            <form id="taskForm" class="task-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        placeholder="Task title..." 
+                        required
+                        maxlength="100"
+                    >
+                    <textarea 
+                        id="taskDescription" 
+                        placeholder="Task description..." 
+                        rows="2"
+                        maxlength="500"
+                    ></textarea>
+                </div>
+                <button type="submit" class="add-task-btn">
+                    <span class="btn-icon">+</span>
+                    Add Task
+                </button>
+            </form>
+        </div>
+
+        <!-- Kanban Board -->
+        <main class="kanban-board">
+            <div class="column" data-status="todo">
+                <div class="column-header">
+                    <h3 class="column-title">To Do</h3>
+                    <span class="task-count" id="todo-count">0</span>
+                </div>
+                <div class="tasks-container" id="todo-tasks" data-status="todo">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="column" data-status="inprogress">
+                <div class="column-header">
+                    <h3 class="column-title">In Progress</h3>
+                    <span class="task-count" id="inprogress-count">0</span>
+                </div>
+                <div class="tasks-container" id="inprogress-tasks" data-status="inprogress">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <h3 class="column-title">Done</h3>
+                    <span class="task-count" id="done-count">0</span>
+                </div>
+                <div class="tasks-container" id="done-tasks" data-status="done">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load modules -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
